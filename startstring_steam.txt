@@ -1,0 +1,1 @@
+XKB_DEFAULT_LAYOUT=se gamescope -w 2560 -h 1440 -W 2560 -H 1440 -b -O HDMI-A-1 --force-grab-cursor -- %command%
