@@ -1,1 +1,22 @@
-XKB_DEFAULT_LAYOUT=se gamescope -w 2560 -h 1440 -W 2560 -H 1440 -b -O HDMI-A-1 --force-grab-cursor -- %command%
+
+
+#run as sudo
+#xbps-install -S gamescope libvulkan-vulkan-layer nvidia-libs nvidia-libs-32bit
+
+#original one working fine
+#XKB_DEFAULT_LAYOUT=se gamescope -w 2560 -h 1440 -W 2560 -H 1440 -b -O HDMI-A-1 --force-grab-cursor -- %command%
+
+#replacement after kernel and nvidia updates, vulkan drivers corrupt
+#XKB_DEFAULT_LAYOUT=se ENABLE_GAMESCOPE_WSI=0 gamescope --expose-wayland -f -w 2560 -h 1440 -W 2560 -H 1440 -b -O HDMI-A-1 --force-grab-cursor -- %command%
+
+#new stable
+#-WSI = restores the direct GPU pipeline
+#+VKD = magic flag for nvidia updates. stops the freeze while maintaining full performance
+#-f removed
+
+XKB_DEFAULT_LAYOUT=se VKD3D_DISABLE_EXTENSIONS=VK_KHR_present_wait gamescope --expose-wayland -w 2560 -h 1440 -W 2560 -H 1440 -b -O HDMI-A-1 --force-grab-cursor -- %command%
+
+XKB_DEFAULT_LAYOUT=se ENABLE_GAMESCOPE_WSI=0 VKD3D_DISABLE_EXTENSIONS=VK_KHR_present_wait SDL_VIDEODRIVER=X11 gamescope --backend sdl -w 2560 -h 1440 -W 2560 -H 1440 -b -O HDMI-A-1 --force-grab-cursor -- %command%
+
+
+XKB_DEFAULT_LAYOUT=se ENABLE_GAMESCOPE_WSI=0 VKD3D_DISABLE_EXTENSIONS=VK_KHR_present_wait SDL_VIDEODRIVER=X11 SDL_VIDEO_FULLSCREEN_DISPLAY=1 gamescope --backend sdl -w 2560 -h 1440 -W 2560 -H 1440 -b --force-grab-cursor -- %command%
