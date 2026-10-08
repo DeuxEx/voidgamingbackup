@@ -12,7 +12,16 @@ export __GL_YIELD="USLEEP"
 
 echo "startar en isolerad x11-container inuti wayland"
 
-Xwayland :1 -geometry 2560x1440 -fullscreen &
+#Bestämmer vilken specifik Wayland-skärm (t.ex. DP-1 eller HDMI-A-1) som ditt fullscreen-fönster ska öppnas på. Du hittar namnen på dina skärmar genom att köra wayland-info i terminalen
+#-output HDMI-A-1
+
+#Stänger automatiskt ner Xwayland-servern när den sista X11-klienten (programmet) avslutas.
+#-terminate 
+
+#Xwayland :1 -geometry 2560x1440 -fullscreen &
+
+Xwayland :1 -geometry 2560x1440 -fullscreen -output HDMI-A-1 -terminate &
+
 XWAYLAND_PID=$!
 
 sleep 1
