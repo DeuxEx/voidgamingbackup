@@ -1,0 +1,5 @@
+#mkdir /mnt/gamedrive/steam
+#chown -R $USER:$USER /mnt/gamedrive/
+
+mount /dev/nvme1n1p1 /mnt/gamedrive/
+steam
