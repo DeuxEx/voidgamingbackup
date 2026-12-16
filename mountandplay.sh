@@ -1,3 +1,5 @@
+#!/bin/bash
+
 #mkdir /mnt/gamedrive/steam
 #chown -R $USER:$USER /mnt/gamedrive/
 
